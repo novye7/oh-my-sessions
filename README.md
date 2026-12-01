@@ -1,8 +1,6 @@
-<img src="assets/logo.svg" alt="" width="64" height="64">
+# ![oh-my-sessions](assets/cover.jpg)
 
-# oh-my-sessions
-
-让编程 Agent 找回以前的对话。比如，你昨天在 Claude Code 里排查过一个导出问题，今天换到 Codex，只记得讨论过「缺了一页」。用这几个字就能搜到相关对话，再挑几轮接着读。
+让编程 Agent 找回以前的对话。换个工具也能接着聊，比如在 Claude Code 里找到上次的 Codex 会话，只读和眼下这件事有关的几轮。
 
 ## 安装
 
@@ -17,15 +15,19 @@ Claude Code 用户也可以直接克隆到 `~/.claude/skills/oh-my-sessions`。�
 
 ## 找回一段对话
 
-安装后，可以直接对 Agent 说：
+只记得上次做了什么，可以这样问：
 
-> 在以前的 Claude Code 会话里搜一下「缺了一页」。先给我看命中的几句，我再选要接着读的那段。
+> 找一找之前的 Codex session 吧，我想知道上次是在哪个 session 做的数据清洗。那次的脚本还能直接复用吗？
+
+找到以后，接着说：
+
+> 先读一下那个 session，看看我们上次做到哪了，然后接着推进。不用全读，先看对话，再挑几个细节看。
 
 也可以在终端运行同一套工具，先看会话 ID 前缀和命中片段：
 
 ```sh
 cli="$HOME/.agents/skills/oh-my-sessions/scripts/grep-sessions.py"
-python3 "$cli" grep "缺了一页" --tool claude --limit 3
+python3 "$cli" grep "数据清洗" --tool codex --limit 3
 ```
 
 复制选中的 ID，把下面的 `SESSION_ID` 换成它。先看提要，再只读第 3 到第 5 轮：
@@ -47,5 +49,9 @@ python3 "$cli" show SESSION_ID --range 3:5 --pure
 | ZCode | `~/.zcode/cli/db/db.sqlite` 中的会话、消息和片段 |
 
 脚本只读本地记录，将结果打印到终端，不发起网络请求。由 Agent 调用时，输出会进入当前对话，并可能随当前对话发给模型服务。标题、匹配片段和工作路径都可能含有私人信息；`--raw` 还会显示截短的工具输出。脚本不做凭据脱敏，分享前请检查实际输出。
+
+## TODO
+
+- [ ] 支持更多 Agent
 
 [完整用法](SKILL.md) · [MIT 许可证](LICENSE)
