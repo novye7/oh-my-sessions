@@ -1,0 +1,6 @@
+interface:
+  display_name: "oh-my-sessions"
+  short_description: "Find and read past local coding-agent conversations."
+  default_prompt: "Find the relevant past conversation and show the turns that answer my question."
+policy:
+  allow_implicit_invocation: true
